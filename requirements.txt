@@ -1,0 +1,16 @@
+Flask>=3.0
+Flask-SQLAlchemy>=3.1
+Flask-Login>=0.6.3
+Flask-WTF>=1.2
+email-validator>=2.1
+PyMySQL>=1.1
+cryptography>=42
+python-dotenv>=1.0
+Pillow>=10.3
+numpy>=1.26
+requests>=2.31
+Markdown>=3.5
+pytest>=8.0
+# ML runtimes are installed separately (only the one(s) you need):
+#   pip install -r requirements-torch.txt   (PyTorch, CPU)
+#   pip install -r requirements-tf.txt      (TensorFlow/Keras, CPU)

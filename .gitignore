@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+venv/
+uploads/*
+!uploads/.gitkeep
+ml_models/*/*.pt
+ml_models/*/*.pth
+ml_models/*/*.keras
+ml_models/*/*.h5
+.pytest_cache/
