@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_macros.html" import risk %}
+{% block content %}<h4>Compare Detections</h4>
+<div class="table-responsive"><table class="table table-bordered bg-white"><thead><tr><th></th>
+{% for d in items %}<th><a href="{{ url_for('detection.result', det_id=d.id) }}">#{{ d.id }}</a></th>{% endfor %}</tr></thead><tbody>
+<tr><th>Date</th>{% for d in items %}<td>{{ d.created_at.strftime('%d %b %Y %H:%M') }}</td>{% endfor %}</tr>
+<tr><th>Crop</th>{% for d in items %}<td>{{ d.crop.name }}</td>{% endfor %}</tr>
+<tr><th>Disease</th>{% for d in items %}<td>{{ d.predicted_disease }}</td>{% endfor %}</tr>
+<tr><th>Confidence</th>{% for d in items %}<td>{{ d.confidence|pct }}</td>{% endfor %}</tr>
+<tr><th>Risk</th>{% for d in items %}<td>{{ risk(d.risk_level) }}</td>{% endfor %}</tr>
+<tr><th>Model</th>{% for d in items %}<td>{{ d.model_name }} {{ d.model_version }}</td>{% endfor %}</tr>
+</tbody></table></div><a href="{{ url_for('dashboard.history') }}">Back</a>{% endblock %}

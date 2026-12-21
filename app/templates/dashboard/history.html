@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% from "_macros.html" import risk %}
+{% block content %}<h4>Detection History</h4>
+<form method="get" class="mb-3 d-flex gap-2"><select name="crop" class="form-select w-auto" onchange="this.form.submit()">
+<option value="">All crops</option>{% for c in crops %}<option value="{{ c.key }}" {{ 'selected' if crop == c.key }}>{{ c.name }}</option>{% endfor %}</select></form>
+<form method="get" action="{{ url_for('dashboard.compare') }}">
+<div class="table-responsive"><table class="table table-hover align-middle bg-white">
+<thead><tr><th></th><th>Date</th><th>Crop</th><th>Disease</th><th>Confidence</th><th>Risk</th><th>Advisory</th><th></th></tr></thead><tbody>
+{% for d in items %}<tr><td><input type="checkbox" name="ids" value="{{ d.id }}"></td><td>{{ d.created_at.strftime('%d %b %Y %H:%M') }}</td>
+<td>{{ d.crop.name }}</td><td>{{ d.predicted_disease }}</td><td>{{ d.confidence|pct }}</td><td>{{ risk(d.risk_level) }}</td>
+<td>{{ 'Yes' if d.advisory else 'No' }}</td><td class="text-nowrap"><a class="btn btn-sm btn-outline-success" href="{{ url_for('detection.result', det_id=d.id) }}">Open</a>
+<button type="submit" class="btn btn-sm btn-outline-danger" formmethod="post" formaction="{{ url_for('detection.delete', det_id=d.id) }}" onclick="return confirm('Delete this record?')">Delete</button></td></tr>
+{% else %}<tr><td colspan="8" class="text-muted">No records.</td></tr>{% endfor %}</tbody></table></div>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}" disabled id="csrf-h">
+<button class="btn btn-success" id="cmp">Compare selected</button></form>
+<script>document.querySelectorAll('button[formmethod=post]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('csrf-h').disabled=false;}));
+document.getElementById('cmp').addEventListener('click',()=>{document.getElementById('csrf-h').disabled=true;});</script>
+{% endblock %}

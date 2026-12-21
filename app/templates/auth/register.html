@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% from "_macros.html" import field %}
+{% block content %}<div class="auth-card card p-4"><h4 class="mb-3">Farmer Registration</h4>
+<form method="post" novalidate>{{ form.hidden_tag() }}
+{{ field(form.full_name) }}{{ field(form.username) }}{{ field(form.email) }}{{ field(form.password, "At least 8 characters.") }}{{ field(form.confirm) }}
+<button class="btn btn-success w-100">Register</button></form>
+<div class="mt-3 small">Already registered? <a href="{{ url_for('auth.login') }}">Login</a></div></div>{% endblock %}

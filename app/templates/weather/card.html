@@ -1,0 +1,16 @@
+<div class="card p-3 mb-3"><div class="d-flex justify-content-between align-items-center">
+<h6 class="mb-2">Weather and alerts{% if p and p.village %} - {{ p.village }}{% endif %}</h6>
+{% if p and p.latitude is not none %}<form method="post" action="{{ url_for('weather.check') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-success btn-sm">Check alerts now</button></form>{% endif %}</div>
+{% if err %}<div class="text-muted small">{{ err }}</div>{% else %}
+<div class="row text-center g-2 mb-2">
+ <div class="col-3"><div class="fs-4">{{ wx.current.temp }}&deg;C</div><div class="small text-muted">{{ describe(wx.current.code) }}</div></div>
+ <div class="col-3"><div class="fs-5">{{ wx.current.humidity }}%</div><div class="small text-muted">Humidity</div></div>
+ <div class="col-3"><div class="fs-5">{{ wx.current.wind }} km/h</div><div class="small text-muted">Wind</div></div>
+ <div class="col-3"><div class="fs-5">{{ wx.current.rain }} mm</div><div class="small text-muted">Rain now</div></div></div>
+<div class="table-responsive"><table class="table table-sm mb-2"><thead><tr><th>Day</th><th>Max/Min</th><th>Rain</th><th>Chance</th><th>Wind</th></tr></thead><tbody>
+{% for d in wx.daily %}<tr><td>{{ d.date }}</td><td>{{ d.tmax }}/{{ d.tmin }} &deg;C</td><td>{{ d.rain }} mm</td><td>{{ d.prob }}%</td><td>{{ d.wind }} km/h</td></tr>{% endfor %}</tbody></table></div>
+{% endif %}
+{% for a in alerts %}<div class="alert alert-{{ {'Critical':'danger','High':'warning','Medium':'info'}[a.severity] }} py-2 mb-1 small"><b>{{ a.severity }}:</b> {{ a.message }}</div>
+{% else %}{% if not err %}<div class="small text-muted">No weather alerts for the next 3 days.</div>{% endif %}{% endfor %}
+{% if p and p.location_note %}<div class="small text-muted mt-1">{{ p.location_note }}. Data: Open-Meteo.</div>{% endif %}
+</div>

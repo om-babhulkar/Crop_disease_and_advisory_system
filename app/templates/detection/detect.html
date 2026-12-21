@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}<h4>{{ crop.name }} Disease Detection</h4>
+{% if not ok %}<div class="alert alert-danger"><b>Model not available.</b> {{ msg }}</div>{% endif %}
+<div class="card p-4"><form method="post" enctype="multipart/form-data" id="upload-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div id="drop" class="dropzone text-center mb-3"><p class="mb-2">Drag and drop a leaf photo here, or choose a file</p>
+<input type="file" name="image" id="image" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="form-control" required>
+<img id="preview" class="img-fluid mt-3 d-none" alt="Preview" style="max-height:300px"></div>
+<p class="small text-muted">JPG/PNG, up to {{ config.MAX_CONTENT_LENGTH // 1048576 }} MB. Use a clear, close photo of a single leaf.</p>
+<button class="btn btn-success" id="submit-btn" {{ 'disabled' if not ok }}>Detect disease</button>
+<span id="busy" class="ms-3 d-none"><span class="spinner-border spinner-border-sm text-success"></span> Analysing image...</span></form></div>
+{% endblock %}

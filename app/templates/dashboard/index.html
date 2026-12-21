@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% from "_macros.html" import risk %}
+{% block content %}
+<h4>Welcome, {{ current_user.profile.full_name if current_user.profile else current_user.username }}</h4>
+{% if not current_user.profile or not current_user.profile.is_complete %}
+<div class="alert alert-warning">Please <a href="{{ url_for('farmer.profile') }}">complete your profile</a> to start disease detection.</div>{% endif %}
+<div id="weather-card" class="mt-3" data-url="{{ url_for('weather.card') }}"></div>
+<div class="row g-3 my-2">
+{% for c in crops %}<div class="col-md-6"><div class="card h-100"><div class="card-body d-flex gap-3 align-items-center">
+ <img src="{{ url_for('static', filename='images/' ~ c.image) }}" width="72" height="72" alt="{{ c.name }}">
+ <div class="flex-grow-1"><h5 class="mb-1">{{ c.name }}</h5><div class="text-muted small">{{ c.description }}</div></div>
+ <a class="btn btn-success" href="{{ url_for('detection.detect', crop_key=c.key) }}">Select</a></div></div></div>{% endfor %}
+</div>
+<div class="row g-3">
+ <div class="col-md-4"><div class="card p-3 h-100"><h6>Risk overview</h6>
+  {% if total %}{% for l in ['Critical','High','Medium','Low'] %}<div class="d-flex justify-content-between"><span class="badge risk-{{ l|lower }}">{{ l }}</span><b>{{ counts.get(l, 0) }}</b></div>{% endfor %}
+  {% else %}<span class="text-muted small">No detections yet.</span>{% endif %}</div></div>
+ <div class="col-md-8"><div class="card p-3 h-100"><h6>Recent detections & advisories</h6>
+  {% if recent %}<div class="table-responsive"><table class="table table-sm align-middle mb-0"><tbody>
+  {% for d in recent %}<tr><td>{{ d.created_at.strftime('%d %b %Y %H:%M') }}</td><td>{{ d.crop.name }}</td><td>{{ d.predicted_disease }}</td>
+  <td>{{ risk(d.risk_level) }}</td><td>{{ 'Advisory ready' if d.advisory else 'No advisory' }}</td>
+  <td><a href="{{ url_for('detection.result', det_id=d.id) }}">Open</a></td></tr>{% endfor %}</tbody></table></div>
+  <a class="small mt-2" href="{{ url_for('dashboard.history') }}">View all history</a>
+  {% else %}<span class="text-muted small">Select a crop above to begin.</span>{% endif %}</div></div>
+</div>{% endblock %}

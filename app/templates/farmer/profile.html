@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% from "_macros.html" import field %}
+{% block content %}<h4>Farmer Profile</h4>
+<form method="post" novalidate>{{ form.hidden_tag() }}
+<div class="card p-3 mb-4"><h6 class="text-success">Required information</h6><div class="row">
+{% for f in [form.full_name, form.email, form.state, form.district, form.taluka, form.village, form.farm_location, form.preferred_language] %}
+<div class="col-md-6">{{ field(f) }}</div>{% endfor %}</div></div>
+<div class="card p-3 mb-4"><h6 class="text-success">Mobile and weather alerts</h6><div class="row">
+<div class="col-md-6">{{ field(form.mobile_number, "Used for SMS alerts only if SMS is configured on the server.") }}</div>
+<div class="col-md-6 pt-4"><div class="form-check">{{ form.alerts_enabled(class="form-check-input") }} {{ form.alerts_enabled.label(class="form-check-label") }}</div></div>
+<div class="col-md-6">{{ field(form.latitude, "Optional. Leave empty to find the location from village/taluka/district.") }}</div>
+<div class="col-md-6">{{ field(form.longitude) }}</div></div>
+{% if p and p.push_topic %}<div class="small border-top pt-2">
+<b>Phone notifications (free):</b> install the <b>ntfy</b> app (Android / iPhone), tap <b>+</b>, choose server <code>{{ ntfy }}</code> and subscribe to topic
+<code>{{ p.push_topic }}</code>. Keep this topic private - anyone who knows it can read your alerts.
+<button class="btn btn-outline-success btn-sm ms-2" formmethod="post" formaction="{{ url_for('weather.test') }}" formnovalidate>Send test notification</button></div>{% endif %}</div>
+<div class="card p-3 mb-4"><h6 class="text-success">Agricultural information <span class="text-muted fw-normal">(optional - improves advice)</span></h6><div class="row">
+{% for f in [form.farm_size, form.farm_size_unit, form.soil_type, form.irrigation_method, form.water_availability, form.watering_frequency, form.sowing_date, form.growth_stage] %}
+<div class="col-md-6">{{ field(f) }}</div>{% endfor %}
+{% for f in [form.fertilizers_used, form.pesticides_used, form.previous_crops, form.recent_weather] %}
+<div class="col-md-6">{{ field(f) }}</div>{% endfor %}</div></div>
+<button class="btn btn-success">Save profile</button></form>{% endblock %}

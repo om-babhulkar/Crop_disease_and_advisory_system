@@ -1,0 +1,15 @@
+:root{--green:#2e7d32;--green-dark:#1b5e20;--bg:#f6f8f5}
+body{background:var(--bg);color:#222}
+.bg-green{background:var(--green-dark)}
+.btn-success{background:var(--green);border-color:var(--green)}
+.btn-success:hover{background:var(--green-dark);border-color:var(--green-dark)}
+.card{border:1px solid #e1e6dd;border-radius:6px;box-shadow:none}
+.auth-card{max-width:440px;margin:2rem auto}
+.dropzone{border:2px dashed #9ab89c;border-radius:6px;padding:1.5rem;background:#fbfdfb}
+.dropzone.over{background:#e8f3e8}
+.risk-low{background:#2e7d32}.risk-medium{background:#b58900}.risk-high{background:#d9531e}.risk-critical{background:#b71c1c}
+.advisory h1,.advisory h2,.advisory h3{font-size:1.05rem;color:var(--green-dark);margin-top:1rem}
+.advisory p,.advisory li{font-size:.95rem}
+body{font-size:1rem}
+
+.stream{white-space:pre-wrap;font-family:inherit;font-size:.95rem;margin:0}
